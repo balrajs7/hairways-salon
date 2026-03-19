@@ -1,0 +1,787 @@
+/* ==========================================================================
+   CSS Variables & Typography
+   ========================================================================== */
+:root {
+    /* Color Palette */
+    --clr-charcoal: #111111;
+    --clr-charcoal-light: #1A1A1A;
+    --clr-charcoal-card: #222222;
+    --clr-gold: #D4AF37;
+    --clr-gold-light: #F3E5AB;
+    --clr-white: #FFFFFF;
+    --clr-marble: #F9F9F9;
+    --clr-text: #333333;
+    --clr-text-light: #AAAAAA;
+
+    /* Typography */
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Inter', sans-serif;
+
+    /* Spacing & Transitions */
+    --transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--clr-marble);
+    color: var(--clr-text);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Utilities */
+.text-white {
+    color: var(--clr-white) !important;
+}
+
+.text-gold {
+    color: var(--clr-gold) !important;
+}
+
+.text-light {
+    color: var(--clr-text-light) !important;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.mt-2 {
+    margin-top: 1rem;
+}
+
+.mb-2 {
+    margin-bottom: 1rem;
+}
+
+.mt-4 {
+    margin-top: 2rem;
+}
+
+.mx-auto {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.position-relative {
+    position: relative;
+}
+
+.z-index-2 {
+    z-index: 2;
+}
+
+.border-gold {
+    border: 1px solid var(--clr-gold);
+}
+
+/* Typography styles */
+h1,
+h2,
+h3,
+h4,
+.font-heading {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: var(--transition);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+.btn-primary,
+.btn-secondary {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    font-family: var(--font-body);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-size: 0.9rem;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: var(--transition);
+    border: 1px solid transparent;
+}
+
+.btn-primary {
+    background-color: var(--clr-gold);
+    color: var(--clr-charcoal);
+}
+
+.btn-primary:hover {
+    background-color: var(--clr-charcoal);
+    color: var(--clr-gold);
+    border-color: var(--clr-gold);
+}
+
+.btn-primary.small {
+    padding: 0.6rem 1.5rem;
+    font-size: 0.8rem;
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--clr-gold);
+    border-color: var(--clr-gold);
+}
+
+.btn-secondary:hover {
+    background-color: var(--clr-gold);
+    color: var(--clr-charcoal);
+}
+
+/* ==========================================================================
+   Header & Navigation
+   ========================================================================== */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background-color: rgba(17, 17, 17, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    transition: var(--transition);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 80px;
+}
+
+.nav-logo {
+    height: 50px;
+    object-fit: contain;
+}
+
+.nav-list {
+    display: flex;
+    list-style: none;
+    align-items: center;
+    gap: 2.5rem;
+}
+
+.nav-list a {
+    color: var(--clr-white);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 400;
+    position: relative;
+}
+
+.nav-list a:not(.btn-primary)::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0%;
+    height: 1px;
+    background-color: var(--clr-gold);
+    transition: var(--transition);
+}
+
+.nav-list a:not(.btn-primary):hover::after {
+    width: 100%;
+}
+
+.mobile-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--clr-white);
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+/* ==========================================================================
+   Sections General
+   ========================================================================== */
+.section {
+    padding: 6rem 0;
+}
+
+.dark-bg {
+    background-color: var(--clr-charcoal);
+    color: var(--clr-white);
+}
+
+.section-badge {
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 0.8rem;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.section-title {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+    color: var(--clr-charcoal);
+}
+
+.dark-bg .section-title {
+    color: var(--clr-white);
+}
+
+.section-desc {
+    font-size: 1.1rem;
+    color: var(--clr-text);
+    max-width: 600px;
+    margin-bottom: 3rem;
+}
+
+.section-header {
+    margin-bottom: 4rem;
+}
+
+.section-logo-small {
+    height: 40px;
+    margin: 0 auto 1.5rem auto;
+    opacity: 0.8;
+}
+
+/* ==========================================================================
+   Hero Section
+   ========================================================================== */
+.hero {
+    height: 100vh;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    background-image: url('assets/hairways_hero_south_asian_1772175025043.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    padding-top: 80px;
+    justify-content: center;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(17, 17, 17, 0.4) 0%, rgba(17, 17, 17, 0.8) 100%);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+}
+
+.hero-title {
+    color: var(--clr-white);
+    font-size: 4.5rem;
+    margin-bottom: 1.5rem;
+    text-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+.hero-subtitle {
+    color: var(--clr-gold-light);
+    font-size: 1.5rem;
+    font-family: var(--font-heading);
+    font-style: italic;
+    margin-bottom: 2.5rem;
+}
+
+/* ==========================================================================
+   Watermark logic for services
+   ========================================================================== */
+.watermark-section {
+    position: relative;
+    overflow: hidden;
+}
+
+.watermark-section::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80%;
+    height: 80%;
+    background-image: url('assets/hairways-logo.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    opacity: 0.03;
+    /* Subtle watermark */
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* ==========================================================================
+   Services Section
+   ========================================================================== */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.service-card {
+    background-color: var(--clr-charcoal-card);
+    padding: 3rem 2rem;
+    border: 1px solid rgba(212, 175, 55, 0.1);
+    text-align: center;
+    transition: var(--transition);
+    border-radius: 2px;
+}
+
+.service-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--clr-gold);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.service-icon {
+    font-size: 2.5rem;
+    color: var(--clr-gold);
+    margin-bottom: 1.5rem;
+}
+
+.service-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--clr-gold-light);
+}
+
+.service-card p {
+    color: var(--clr-text-light);
+    font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   Bridal & Groom Suite Section
+   ========================================================================== */
+.bridal-suite {
+    background-color: var(--clr-marble);
+}
+
+.bridal-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.bridal-features {
+    list-style: none;
+    margin: 2rem 0;
+}
+
+.bridal-features li {
+    font-size: 1.1rem;
+    color: var(--clr-text);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.bridal-image-wrapper {
+    position: relative;
+    border-radius: 2px;
+}
+
+.bridal-img {
+    width: 100%;
+    display: block;
+    box-shadow: -20px 20px 0 var(--clr-gold);
+}
+
+.quality-badge {
+    position: absolute;
+    bottom: -20px;
+    right: -20px;
+    background-color: var(--clr-charcoal);
+    color: var(--clr-gold);
+    padding: 1.5rem;
+    border: 2px solid var(--clr-gold);
+    border-radius: 50%;
+    width: 140px;
+    height: 140px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    z-index: 10;
+}
+
+.quality-badge img {
+    height: 25px;
+    filter: brightness(0) invert(1) sepia(1) saturate(5) hue-rotate(5deg);
+    margin-bottom: 0.5rem;
+}
+
+.quality-badge span {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    text-align: center;
+    letter-spacing: 1px;
+    line-height: 1.2;
+    font-family: var(--font-heading);
+}
+
+/* ==========================================================================
+   About Section
+   ========================================================================== */
+.about-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.signature img {
+    height: 40px;
+    opacity: 0.6;
+    margin-top: 1rem;
+    filter: grayscale(100%) contrast(200%);
+}
+
+.about-image {
+    position: relative;
+}
+
+.about-image img {
+    border-radius: 2px;
+    box-shadow: 20px 20px 0 var(--clr-gold);
+}
+
+/* ==========================================================================
+   Gallery Section
+   ========================================================================== */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+}
+
+.gallery-item {
+    overflow: hidden;
+    position: relative;
+    border-radius: 2px;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    aspect-ratio: 1/1;
+    transition: transform 0.8s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.05);
+}
+
+/* ==========================================================================
+   Reviews Section
+   ========================================================================== */
+.stars-large {
+    color: var(--clr-gold);
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.stars-small {
+    color: var(--clr-gold);
+    font-size: 0.8rem;
+}
+
+.reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.review-card {
+    background-color: var(--clr-charcoal-card);
+    padding: 2.5rem;
+    border-radius: 2px;
+    border-top: 3px solid var(--clr-gold);
+}
+
+.review-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.review-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: var(--clr-gold);
+    color: var(--clr-charcoal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.review-meta h4 {
+    color: var(--clr-white);
+    margin-bottom: 0.2rem;
+}
+
+.review-text {
+    color: var(--clr-text-light);
+    font-style: italic;
+}
+
+/* ==========================================================================
+   Contact Section
+   ========================================================================== */
+.contact-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+}
+
+.contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.contact-item i {
+    font-size: 1.5rem;
+    color: var(--clr-gold);
+    margin-top: 0.3rem;
+}
+
+.contact-item h4 {
+    font-size: 1.2rem;
+    margin-bottom: 0.3rem;
+    color: var(--clr-charcoal);
+}
+
+.contact-item p {
+    color: var(--clr-text);
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.footer {
+    background-color: var(--clr-charcoal);
+    border-top: 1px solid rgba(212, 175, 55, 0.2);
+    padding: 4rem 0 2rem;
+    text-align: center;
+}
+
+.footer-logo-img {
+    height: 60px;
+    margin: 0 auto 2rem auto;
+    opacity: 0.8;
+}
+
+.social-links {
+    margin-bottom: 2rem;
+}
+
+.social-links a {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    line-height: 40px;
+    border-radius: 50%;
+    background-color: var(--clr-charcoal-card);
+    color: var(--clr-gold);
+    margin: 0 0.5rem;
+    transition: var(--transition);
+}
+
+.social-links a:hover {
+    background-color: var(--clr-gold);
+    color: var(--clr-charcoal);
+    transform: translateY(-3px);
+}
+
+.copyright {
+    color: var(--clr-text-light);
+    font-size: 0.9rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: 2rem;
+    margin-top: 2rem;
+}
+
+/* ==========================================================================
+   Animations & Effects
+   ========================================================================== */
+.shine-effect {
+    position: relative;
+    overflow: hidden;
+}
+
+.shine-effect::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.3) 50%, rgba(255, 255, 255, 0) 100%);
+    transform: skewX(-25deg);
+    animation: shine 6s infinite;
+    z-index: 2;
+}
+
+@keyframes shine {
+    0% {
+        left: -100%;
+    }
+
+    20% {
+        left: 200%;
+    }
+
+    100% {
+        left: 200%;
+    }
+}
+
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.fade-in.appear {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 992px) {
+    .hero-title {
+        font-size: 3.5rem;
+    }
+
+    .about-container,
+    .contact-container,
+    .bridal-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .about-image img,
+    .bridal-img {
+        box-shadow: 10px 10px 0 var(--clr-gold);
+    }
+
+    .bridal-img {
+        box-shadow: -10px 10px 0 var(--clr-gold);
+    }
+
+    .bridal-features li {
+        justify-content: center;
+    }
+
+    .contact-item {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .contact-item i {
+        margin-bottom: 0.5rem;
+    }
+
+    .quality-badge {
+        width: 100px;
+        height: 100px;
+        bottom: -10px;
+        right: -10px;
+        padding: 1rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .mobile-toggle {
+        display: block;
+    }
+
+    .main-nav {
+        position: absolute;
+        top: 80px;
+        left: 0;
+        width: 100%;
+        background-color: var(--clr-charcoal);
+        padding: 2rem;
+        border-bottom: 1px solid var(--clr-gold);
+        transform: translateY(-150%);
+        opacity: 0;
+        transition: var(--transition);
+        z-index: -1;
+    }
+
+    .main-nav.active {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    .nav-list {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .hero-title {
+        font-size: 2.8rem;
+    }
+
+    .section-title {
+        font-size: 2.2rem;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+}
